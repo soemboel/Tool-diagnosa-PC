@@ -5,6 +5,8 @@
 ![.NET Framework](https://img.shields.io/badge/.NET%20Framework-4.8-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 
+<img width="1219" height="762" alt="Screenshot 2026-12-04 134806" src="https://github.com/user-attachments/assets/c8dc9fe6-922b-4bcb-96f5-a8ed6e76c832" />
+
 Aplikasi desktop berbasis **WPF (Windows Presentation Foundation)** yang dirancang untuk melakukan diagnosa komponen penting pada komputer Windows. Aplikasi ini menggabungkan informasi sistem, pemindaian perangkat keras, jaringan, penyimpanan, dan layanan (services) ke dalam satu antarmuka yang terintegrasi.
 
 > **Catatan:** Antarmuka pengguna (UI) dan istilah di dalam aplikasi sebagian besar menggunakan **Bahasa Indonesia**.
