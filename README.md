@@ -62,4 +62,4 @@ Berdasarkan modul yang tersedia di dalam repositori, aplikasi ini memiliki fitur
 ---
 
 ## 🚀 Instalasi & Menjalankan
-
+[Releases](https://github.com/soemboel/Tool-diagnosa-PC/releases/tag/Diagnosa-PC)
