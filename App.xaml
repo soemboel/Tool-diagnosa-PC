@@ -1,0 +1,21 @@
+<Application x:Class="ToolDiagnosaPC.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:ToolDiagnosaPC.Converters"
+             StartupUri="MainWindow.xaml"
+             DispatcherUnhandledException="OnDispatcherUnhandledException">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+            <converters:EmptyStringToVisibilityConverter x:Key="EmptyStringToVisibility" />
+            <converters:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisibility" />
+            <converters:ToneToBrushConverter x:Key="ToneBrush" />
+            <converters:ToneToSoftBrushConverter x:Key="ToneSoftBrush" />
+            <converters:ScoreToArcConverter x:Key="ScoreToArc" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

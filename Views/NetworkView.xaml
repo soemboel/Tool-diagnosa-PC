@@ -1,0 +1,328 @@
+<UserControl x:Class="ToolDiagnosaPC.Views.NetworkView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled"
+                  Padding="0,0,6,0"
+                  PanningMode="VerticalFirst">
+        <StackPanel Margin="0,0,0,8">
+
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
+                <StackPanel>
+                    <Grid>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="38" Height="38" Background="{StaticResource AccentSoftBrush}" CornerRadius="6">
+                                <Path Data="{StaticResource IconWifi}"
+                                      Width="20"
+                                      Height="20"
+                                      Stretch="Uniform"
+                                      Fill="{StaticResource AccentBrush}" />
+                            </Border>
+                            <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="Uji DNS dan Ping" Style="{StaticResource CardTitle}" FontSize="15" />
+                                <TextBlock Text="Periksa resolusi nama domain dan latensi koneksi"
+                                           Style="{StaticResource MutedText}"
+                                           FontSize="10.5" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Network.Check.CheckedAtText, StringFormat=Diuji pukul {0}}"
+                                       Style="{StaticResource MutedText}"
+                                       FontSize="10"
+                                       Margin="0,0,10,0"
+                                       VerticalAlignment="Center" />
+                            <Border Background="{Binding Network.Check.OverallTone, Converter={StaticResource ToneSoftBrush}}"
+                                    CornerRadius="4"
+                                    Padding="10,5">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="7"
+                                             Height="7"
+                                             Fill="{Binding Network.Check.OverallTone, Converter={StaticResource ToneBrush}}"
+                                             VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding Network.Check.OverallStatus}"
+                                               FontSize="10"
+                                               FontWeight="SemiBold"
+                                               Foreground="{Binding Network.Check.OverallTone, Converter={StaticResource ToneBrush}}"
+                                               Margin="6,0,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Host atau domain" Style="{StaticResource Eyebrow}" Margin="0,20,0,7" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Style="{StaticResource InputTextBox}"
+                                 Text="{Binding TestHost, UpdateSourceTrigger=PropertyChanged}"
+                                 ToolTip="Masukkan nama domain atau alamat IP, misalnya google.com atau 8.8.8.8">
+                            <TextBox.InputBindings>
+                                <KeyBinding Key="Return" Command="{Binding TestNetworkCommand}" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+                        <Button Grid.Column="1"
+                                Style="{StaticResource PrimaryButton}"
+                                Command="{Binding TestNetworkCommand}"
+                                Margin="12,0,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconRefresh}"
+                                      Width="15"
+                                      Height="15"
+                                      Stretch="Uniform"
+                                      Fill="White"
+                                      VerticalAlignment="Center" />
+                                <TextBlock Text="Uji Jaringan" Foreground="White" Margin="8,0,0,0" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                    <TextBlock Text="Contoh: google.com, cloudflare.com, atau 8.8.8.8. Uji ping mengirim 4 paket ICMP."
+                               Style="{StaticResource MutedText}"
+                               FontSize="9.5"
+                               Margin="1,7,0,0" />
+
+                    <Grid Margin="0,18,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource InsetBorder}" Padding="16" Margin="0,0,8,0">
+                            <StackPanel>
+                                <Grid>
+                                    <TextBlock Text="DNS RESOLUTION" Style="{StaticResource Eyebrow}" VerticalAlignment="Center" />
+                                    <Border Background="{Binding Network.Check.DnsTone, Converter={StaticResource ToneSoftBrush}}"
+                                            CornerRadius="4"
+                                            Padding="8,3"
+                                            HorizontalAlignment="Right">
+                                        <TextBlock Text="{Binding Network.Check.DnsStatusText}"
+                                                   FontSize="9.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{Binding Network.Check.DnsTone, Converter={StaticResource ToneBrush}}" />
+                                    </Border>
+                                </Grid>
+
+                                <TextBlock Text="{Binding Network.Check.DnsMessage}"
+                                           FontSize="13"
+                                           FontWeight="SemiBold"
+                                           TextWrapping="Wrap"
+                                           Margin="0,12,0,0" />
+
+                                <Border Background="{StaticResource WhiteBrush}" BorderBrush="#DFDDD2" BorderThickness="1" CornerRadius="4" Padding="10,8" Margin="0,10,0,0">
+                                    <TextBlock Text="{Binding Network.Check.DnsAddressText}"
+                                               FontFamily="Consolas"
+                                               FontSize="10.5"
+                                               Foreground="{StaticResource MutedBrush}"
+                                               TextWrapping="Wrap"
+                                               MaxHeight="76" />
+                                </Border>
+
+                                <TextBlock Text="{Binding Network.Check.DnsError}"
+                                           FontSize="10"
+                                           Foreground="{StaticResource BadBrush}"
+                                           TextWrapping="Wrap"
+                                           Margin="0,8,0,0"
+                                           Visibility="{Binding Network.Check.HasDnsError, Converter={StaticResource BoolToVisibility}}" />
+
+                                <Grid Margin="0,12,0,0">
+                                    <TextBlock Text="Waktu resolusi" Style="{StaticResource MutedText}" FontSize="9.5" />
+                                    <TextBlock Text="{Binding Network.Check.DnsTimeText}"
+                                               FontSize="9.5"
+                                               FontWeight="SemiBold"
+                                               HorizontalAlignment="Right" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1" Style="{StaticResource InsetBorder}" Padding="16" Margin="8,0,0,0">
+                            <StackPanel>
+                                <Grid>
+                                    <TextBlock Text="PING TEST" Style="{StaticResource Eyebrow}" VerticalAlignment="Center" />
+                                    <Border Background="{Binding Network.Check.PingTone, Converter={StaticResource ToneSoftBrush}}"
+                                            CornerRadius="4"
+                                            Padding="8,3"
+                                            HorizontalAlignment="Right">
+                                        <TextBlock Text="{Binding Network.Check.PingStatusText}"
+                                                   FontSize="9.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{Binding Network.Check.PingTone, Converter={StaticResource ToneBrush}}" />
+                                    </Border>
+                                </Grid>
+
+                                <TextBlock Text="{Binding Network.Check.PingAverageText}"
+                                           FontSize="27"
+                                           FontWeight="Bold"
+                                           Margin="0,10,0,0" />
+                                <TextBlock Text="Rata-rata round-trip"
+                                           Style="{StaticResource MutedText}"
+                                           FontSize="9.5" />
+
+                                <Grid Margin="0,14,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{Binding Network.Check.PingLossText}" FontSize="12" FontWeight="SemiBold" />
+                                        <TextBlock Text="Packet loss" Style="{StaticResource MutedText}" FontSize="8.5" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Network.Check.PingRangeText}" FontSize="12" FontWeight="SemiBold" />
+                                        <TextBlock Text="Min / maks" Style="{StaticResource MutedText}" FontSize="8.5" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="{Binding Network.Check.PingTtlText}" FontSize="12" FontWeight="SemiBold" />
+                                        <TextBlock Text="TTL" Style="{StaticResource MutedText}" FontSize="8.5" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <TextBlock Text="{Binding Network.Check.PingError}"
+                                           FontSize="10"
+                                           Foreground="{StaticResource BadBrush}"
+                                           TextWrapping="Wrap"
+                                           Margin="0,9,0,0"
+                                           Visibility="{Binding Network.Check.HasPingError, Converter={StaticResource BoolToVisibility}}" />
+
+                                <Grid Margin="0,12,0,0">
+                                    <TextBlock Text="Paket diterima" Style="{StaticResource MutedText}" FontSize="9.5" />
+                                    <TextBlock Text="{Binding Network.Check.PingPacketsText}"
+                                               FontSize="9.5"
+                                               FontWeight="SemiBold"
+                                               HorizontalAlignment="Right" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.85*" />
+                    <ColumnDefinition Width="1.15*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource CardBorder}" Margin="0,0,8,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="34" Height="34" Background="{StaticResource AccentSoftBrush}" CornerRadius="6">
+                                <Path Data="{StaticResource IconGlobe}"
+                                      Width="17"
+                                      Height="17"
+                                      Stretch="Uniform"
+                                      Fill="{StaticResource AccentBrush}" />
+                            </Border>
+                            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="Server DNS" Style="{StaticResource CardTitle}" />
+                                <TextBlock Text="Konfigurasi dari adaptor aktif" Style="{StaticResource MutedText}" FontSize="10.5" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <TextBlock Text="{Binding Network.DnsServerSummary}"
+                                   FontSize="13.5"
+                                   FontWeight="SemiBold"
+                                   TextWrapping="Wrap"
+                                   Margin="0,16,0,0" />
+                        <TextBlock Text="{Binding Network.DnsServerCountText}"
+                                   Style="{StaticResource MutedText}"
+                                   FontSize="10"
+                                   Margin="0,3,0,0" />
+
+                        <ItemsControl ItemsSource="{Binding Network.DnsServers}" Margin="0,14,0,0">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#EDEBE2" CornerRadius="4" Padding="9,5" Margin="0,0,6,6">
+                                        <TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="10" Foreground="{StaticResource InkBrush}" />
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <Border Background="#F3F1E9" BorderBrush="#DFDDD2" BorderThickness="1" CornerRadius="6" Padding="11,9" Margin="0,8,0,0">
+                            <TextBlock Text="DNS otomatis biasanya diberikan oleh router melalui DHCP. Ubah ke DNS publik jika resolusi nama gagal."
+                                       Style="{StaticResource MutedText}"
+                                       FontSize="9.5" />
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CardBorder}" Margin="8,0,0,0">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="34" Height="34" Background="{StaticResource AccentSoftBrush}" CornerRadius="6">
+                                    <Path Data="{StaticResource IconWifi}"
+                                          Width="17"
+                                          Height="17"
+                                          Stretch="Uniform"
+                                          Fill="{StaticResource AccentBrush}" />
+                                </Border>
+                                <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="Adaptor Jaringan" Style="{StaticResource CardTitle}" />
+                                    <TextBlock Text="{Binding Network.AdapterCountText}" Style="{StaticResource MutedText}" FontSize="10.5" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Text="Tidak ada adaptor jaringan aktif yang terdeteksi."
+                                   Style="{StaticResource MutedText}"
+                                   Margin="0,16,0,0"
+                                   Visibility="{Binding Network.HasAdapters, Converter={StaticResource InverseBoolToVisibility}}" />
+
+                        <ItemsControl ItemsSource="{Binding Network.Adapters}" Margin="0,14,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource InsetBorder}" Margin="0,0,0,8">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="34" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border Width="30" Height="30" Background="White" CornerRadius="8" VerticalAlignment="Top">
+                                                <Path Data="{StaticResource IconWifi}"
+                                                      Width="15"
+                                                      Height="15"
+                                                      Stretch="Uniform"
+                                                      Fill="{StaticResource AccentBrush}" />
+                                            </Border>
+                                            <StackPanel Grid.Column="1" Margin="9,0,10,0">
+                                                <TextBlock Text="{Binding Name}" FontSize="11.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding Description}" Style="{StaticResource MutedText}" FontSize="9" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding DetailText}" Style="{StaticResource MutedText}" FontSize="9" Margin="0,4,0,0" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding DnsText, StringFormat=DNS {0}}" Style="{StaticResource MutedText}" FontSize="9" TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                            <Border Grid.Column="2"
+                                                    Background="{Binding Tone, Converter={StaticResource ToneSoftBrush}}"
+                                                    CornerRadius="4"
+                                                    Padding="8,3"
+                                                    VerticalAlignment="Top">
+                                                <TextBlock Text="{Binding StatusText}"
+                                                           FontSize="9"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{Binding Tone, Converter={StaticResource ToneBrush}}" />
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <TextBlock Text="Hasil ping dapat dipengaruhi firewall atau kebijakan jaringan yang memblokir ICMP. DNS yang gagal tidak selalu berarti internet terputus."
+                       Style="{StaticResource MutedText}"
+                       FontSize="10"
+                       Margin="2,14,0,6" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

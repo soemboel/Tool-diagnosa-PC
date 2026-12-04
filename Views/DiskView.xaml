@@ -1,0 +1,240 @@
+<UserControl x:Class="ToolDiagnosaPC.Views.DiskView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled"
+                  Padding="0,0,6,0"
+                  PanningMode="VerticalFirst">
+        <StackPanel Margin="0,0,0,8">
+
+            <!-- Ringkasan Penyimpanan -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
+                <StackPanel>
+                    <Grid>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="38" Height="38" Background="{StaticResource AccentSoftBrush}" CornerRadius="6">
+                                <Path Data="{StaticResource IconDisk}"
+                                      Width="20"
+                                      Height="20"
+                                      Stretch="Uniform"
+                                      Fill="{StaticResource AccentBrush}" />
+                            </Border>
+                            <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="Kondisi Penyimpanan" Style="{StaticResource CardTitle}" FontSize="15" />
+                                <TextBlock Text="{Binding Disks.PhysicalSummary}"
+                                           Style="{StaticResource MutedText}"
+                                           FontSize="10.5" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <Border Background="{Binding Disks.HealthTone, Converter={StaticResource ToneSoftBrush}}"
+                                CornerRadius="4"
+                                Padding="10,5"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="7"
+                                         Height="7"
+                                         Fill="{Binding Disks.HealthTone, Converter={StaticResource ToneBrush}}"
+                                         VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Disks.HealthTitle}"
+                                           FontSize="10"
+                                           FontWeight="SemiBold"
+                                           Foreground="{Binding Disks.HealthTone, Converter={StaticResource ToneBrush}}"
+                                           Margin="6,0,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <Grid Margin="0,18,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource InsetBorder}" Margin="0,0,8,0">
+                            <StackPanel>
+                                <TextBlock Text="TOTAL KAPASITAS" Style="{StaticResource Eyebrow}" />
+                                <TextBlock Text="{Binding Disks.TotalText}" Style="{StaticResource MetricValue}" FontSize="20" Margin="0,6,0,0" />
+                                <TextBlock Text="Seluruh volume lokal" Style="{StaticResource MutedText}" FontSize="10.5" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1" Style="{StaticResource InsetBorder}" Margin="4,0">
+                            <StackPanel>
+                                <TextBlock Text="RUANG TERSEDIA" Style="{StaticResource Eyebrow}" />
+                                <TextBlock Text="{Binding Disks.FreeText}" Style="{StaticResource MetricValue}" FontSize="20" Margin="0,6,0,0" />
+                                <TextBlock Text="{Binding Disks.HealthSummary}" Style="{StaticResource MutedText}" FontSize="10.5" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource InsetBorder}" Margin="8,0,0,0">
+                            <StackPanel>
+                                <TextBlock Text="TERPAKAI" Style="{StaticResource Eyebrow}" />
+                                <TextBlock Text="{Binding Disks.UsedPercentText}" Style="{StaticResource MetricValue}" FontSize="20" Margin="0,6,0,0" />
+                                <ProgressBar Style="{StaticResource ToneProgress}"
+                                             Value="{Binding Disks.UsedPercent, Mode=OneWay}"
+                                             Maximum="100"
+                                             Foreground="{Binding Disks.HealthTone, Converter={StaticResource ToneBrush}}"
+                                             Margin="0,8,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Daftar Volume / Partisi -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Partisi dan Volume" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" />
+                    <TextBlock Text="Kapasitas ruang kosong, sistem berkas, dan status ambang batas setiap drive"
+                               Style="{StaticResource MutedText}"
+                               FontSize="11"
+                               Margin="0,0,0,14" />
+
+                    <ItemsControl ItemsSource="{Binding Disks.Volumes}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource InsetBorder}" Margin="0,0,0,10" Padding="16">
+                                    <StackPanel>
+                                        <Grid>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Border Width="34"
+                                                        Height="34"
+                                                        CornerRadius="9"
+                                                        Background="{Binding Tone, Converter={StaticResource ToneSoftBrush}}">
+                                                    <TextBlock Text="{Binding Letter}"
+                                                               FontWeight="Bold"
+                                                               FontSize="13"
+                                                               Foreground="{Binding Tone, Converter={StaticResource ToneBrush}}"
+                                                               HorizontalAlignment="Center"
+                                                               VerticalAlignment="Center" />
+                                                </Border>
+                                                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Label}" FontWeight="SemiBold" FontSize="13.5" />
+                                                    <TextBlock FontSize="11" Foreground="{StaticResource MutedBrush}">
+                                                        <Run Text="{Binding DriveTypeText, Mode=OneWay}" />
+                                                        <Run Text=" • " />
+                                                        <Run Text="{Binding FileSystem, Mode=OneWay}" />
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </StackPanel>
+
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding UsedPercentText}"
+                                                           FontWeight="SemiBold"
+                                                           FontSize="12.5"
+                                                           VerticalAlignment="Center"
+                                                           Margin="0,0,10,0" />
+                                                <Border Background="{Binding Tone, Converter={StaticResource ToneSoftBrush}}"
+                                                        CornerRadius="4"
+                                                        Padding="9,4">
+                                                    <TextBlock Text="{Binding StateText}"
+                                                               FontSize="10"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{Binding Tone, Converter={StaticResource ToneBrush}}" />
+                                                </Border>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <ProgressBar Style="{StaticResource ToneProgress}"
+                                                     Value="{Binding UsedPercent, Mode=OneWay}"
+                                                     Maximum="100"
+                                                     Foreground="{Binding Tone, Converter={StaticResource ToneBrush}}"
+                                                     Margin="0,12,0,8" />
+
+                                        <Grid>
+                                            <TextBlock Text="{Binding CapacityLine}"
+                                                       Style="{StaticResource MutedText}"
+                                                       FontSize="11" />
+                                            <TextBlock Text="{Binding TotalText, StringFormat=Total {0}}"
+                                                       Style="{StaticResource MutedText}"
+                                                       FontSize="11"
+                                                       HorizontalAlignment="Right" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Disk Fisik -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="Disk Fisik" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" />
+                    <TextBlock Text="Status kesehatan SMART / penyimpanan fisik, tipe media, antarmuka, dan nomor seri"
+                               Style="{StaticResource MutedText}"
+                               FontSize="11"
+                               Margin="0,0,0,14" />
+
+                    <ItemsControl ItemsSource="{Binding Disks.PhysicalDisks}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource InsetBorder}" Margin="0,0,0,10" Padding="16">
+                                    <StackPanel>
+                                        <Grid>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Model}" FontWeight="SemiBold" FontSize="13.5" />
+                                                <TextBlock FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0">
+                                                    <Run Text="{Binding Label, Mode=OneWay}" />
+                                                    <Run Text=" • " />
+                                                    <Run Text="{Binding MediaTypeText, Mode=OneWay}" />
+                                                    <Run Text=" • " />
+                                                    <Run Text="{Binding BusTypeText, Mode=OneWay}" />
+                                                    <Run Text=" • " />
+                                                    <Run Text="{Binding SizeText, Mode=OneWay}" />
+                                                </TextBlock>
+                                            </StackPanel>
+
+                                            <Border Background="{Binding HealthTone, Converter={StaticResource ToneSoftBrush}}"
+                                                    CornerRadius="4"
+                                                    Padding="10,4"
+                                                    HorizontalAlignment="Right"
+                                                    VerticalAlignment="Top">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Ellipse Width="6"
+                                                             Height="6"
+                                                             Fill="{Binding HealthTone, Converter={StaticResource ToneBrush}}"
+                                                             VerticalAlignment="Center" />
+                                                    <TextBlock Text="{Binding HealthText}"
+                                                               FontSize="10"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{Binding HealthTone, Converter={StaticResource ToneBrush}}"
+                                                               Margin="6,0,0,0" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+
+                                        <Grid Margin="0,12,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock Text="STATUS OPERASIONAL" Style="{StaticResource Eyebrow}" />
+                                                <TextBlock Text="{Binding OperationalStatus}" FontSize="11.5" Margin="0,3,0,0" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Text="FIRMWARE" Style="{StaticResource Eyebrow}" />
+                                                <TextBlock Text="{Binding Firmware}" FontSize="11.5" Margin="0,3,0,0" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2">
+                                                <TextBlock Text="SERIAL NUMBER" Style="{StaticResource Eyebrow}" />
+                                                <TextBlock Text="{Binding SerialNumber}" FontSize="11.5" Margin="0,3,0,0" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

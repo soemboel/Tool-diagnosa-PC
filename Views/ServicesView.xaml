@@ -1,0 +1,167 @@
+<UserControl x:Class="ToolDiagnosaPC.Views.ServicesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Ringkasan Layanan -->
+        <Grid Grid.Row="0" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="18" Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="LAYANAN BERJALAN" Style="{StaticResource Eyebrow}" />
+                    <TextBlock Text="{Binding Services.RunningText}" Style="{StaticResource MetricValue}" Foreground="{StaticResource GoodBrush}" Margin="0,6,0,0" />
+                    <TextBlock Text="Aktif saat ini" Style="{StaticResource MutedText}" FontSize="10.5" Margin="0,3,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource CardBorder}" Padding="18" Margin="4,0">
+                <StackPanel>
+                    <TextBlock Text="TOTAL TERDAFTAR" Style="{StaticResource Eyebrow}" />
+                    <TextBlock Text="{Binding Services.TotalText}" Style="{StaticResource MetricValue}" Margin="0,6,0,0" />
+                    <TextBlock Text="Seluruh layanan Windows" Style="{StaticResource MutedText}" FontSize="10.5" Margin="0,3,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="18" Margin="8,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="MULAI OTOMATIS" Style="{StaticResource Eyebrow}" />
+                    <TextBlock Text="{Binding Services.AutomaticText}" Style="{StaticResource MetricValue}" Margin="0,6,0,0" />
+                    <TextBlock Text="Startup otomatis saat boot" Style="{StaticResource MutedText}" FontSize="10.5" Margin="0,3,0,0" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Filter & Pencarian -->
+        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Padding="16" Margin="0,0,0,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0">
+                    <TextBox Style="{StaticResource InputTextBox}"
+                             Padding="38,0,14,0"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="Cari berdasarkan nama tampilan, nama layanan, atau deskripsi" />
+                    <Path Data="{StaticResource IconSearch}"
+                          Width="15"
+                          Height="15"
+                          Stretch="Uniform"
+                          Fill="{StaticResource FaintBrush}"
+                          HorizontalAlignment="Left"
+                          VerticalAlignment="Center"
+                          Margin="14,0,0,0"
+                          IsHitTestVisible="False" />
+                    <TextBlock Text="Cari layanan (nama, kode, atau deskripsi)..."
+                               Foreground="{StaticResource FaintBrush}"
+                               FontSize="12"
+                               VerticalAlignment="Center"
+                               Margin="38,0,0,0"
+                               IsHitTestVisible="False"
+                               Visibility="{Binding SearchText, Converter={StaticResource EmptyStringToVisibility}}" />
+                </Grid>
+
+                <CheckBox Grid.Column="1"
+                          Style="{StaticResource FilterCheckBox}"
+                          Content="Hanya yang berjalan"
+                          IsChecked="{Binding ShowOnlyRunning}"
+                          Margin="16,0,0,0" />
+
+                <TextBlock Grid.Column="2"
+                           Text="{Binding ServiceListSummary}"
+                           Style="{StaticResource MutedText}"
+                           FontSize="11"
+                           VerticalAlignment="Center"
+                           Margin="16,0,0,0" />
+            </Grid>
+        </Border>
+
+        <!-- Tabel Layanan -->
+        <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="0">
+            <DataGrid Style="{StaticResource AppDataGrid}"
+                      ColumnHeaderStyle="{StaticResource AppDataGridColumnHeader}"
+                      CellStyle="{StaticResource AppDataGridCell}"
+                      ItemsSource="{Binding ServicesView}">
+                <DataGrid.RowStyle>
+                    <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource AppDataGridRow}">
+                        <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
+                    </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="STATUS" Width="115" SortMemberPath="IsRunning">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border Background="{Binding Tone, Converter={StaticResource ToneSoftBrush}}"
+                                        CornerRadius="4"
+                                        Padding="8,3"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="6"
+                                                 Height="6"
+                                                 Fill="{Binding Tone, Converter={StaticResource ToneBrush}}"
+                                                 VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding StatusText}"
+                                                   FontSize="10.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{Binding Tone, Converter={StaticResource ToneBrush}}"
+                                                   Margin="5,0,0,0" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="NAMA LAYANAN" Width="260" SortMemberPath="DisplayName">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding DisplayName}"
+                                               FontWeight="SemiBold"
+                                               FontSize="12"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding Name}"
+                                               FontSize="10"
+                                               Foreground="{StaticResource MutedBrush}"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTextColumn Header="TIPE MULAI"
+                                        Binding="{Binding StartTypeText}"
+                                        Width="140" />
+
+                    <DataGridTextColumn Header="BISA STOP"
+                                        Binding="{Binding CanStopText}"
+                                        Width="90" />
+
+                    <DataGridTemplateColumn Header="DESKRIPSI" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Description}"
+                                           Foreground="{StaticResource MutedBrush}"
+                                           FontSize="11.5"
+                                           TextTrimming="CharacterEllipsis"
+                                           VerticalAlignment="Center" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,31 @@
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Tool diagnosa PC.csproj.AssemblyReference.cache
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Theme.baml
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Controls\InfoRow.baml
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Views\NetworkView.baml
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Views\DiskView.baml
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Views\ServicesView.baml
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\MainWindow.g.cs
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Controls\InfoRow.g.cs
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Views\OverviewView.g.cs
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Views\HardwareView.g.cs
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Views\NetworkView.g.cs
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Views\DiskView.g.cs
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Views\ServicesView.g.cs
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\App.g.cs
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\GeneratedInternalTypeHelper.g.cs
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Tool diagnosa PC_MarkupCompile.cache
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Tool diagnosa PC_MarkupCompile.lref
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\App.baml
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\MainWindow.baml
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Views\OverviewView.baml
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Views\HardwareView.baml
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Tool diagnosa PC.g.resources
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Tool diagnosa PC.pdb
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\bin\Debug\Tool diagnosa PC.exe.config
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\bin\Debug\Tool diagnosa PC.exe
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\bin\Debug\Tool diagnosa PC.pdb
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\ToolDiagnosaPC.Properties.Resources.resources
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Tool diagnosa PC.csproj.GenerateResource.cache
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Tool diagnosa PC.csproj.CoreCompileInputs.cache
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Tool diagnosa PC.exe
+C:\Users\Hammud\Music\APPbuild\Tool diagnosa PC\Tool diagnosa PC\obj\Debug\Tool diagnosa PC.exe.config
